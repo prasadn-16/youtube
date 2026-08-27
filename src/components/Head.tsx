@@ -1,18 +1,12 @@
 import Hamburger from "./Hamburger";
 import YoutubeSvg from "./YoutubeSvg";
-import HamburgerContext from "../context/HamburgerContext";
-import { useContext } from "react";
+
 const Head = () => {
-  const { flag, setFlag } = useContext(HamburgerContext);
-  const handleToggle = ()=>{
-    setFlag(!flag)
-  }
   return (
     <header className="flex justify-between items-center px-2 sm:px-4 py-2 bg-white gap-2 sm:gap-4">
       {/* LEFT: Added flex-shrink-0 so the logo doesn't get crushed */}
       <div className="flex items-center shrink-0 gap-2 sm:gap-4">
         <button
-            onClick={handleToggle}
           id="button"
           className="p-1 sm:p-2 rounded-full hover:bg-gray-100 transition-colors"
         >

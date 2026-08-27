@@ -1,8 +1,4 @@
-import { useContext } from "react";
-import HamburgerContext from "../context/HamburgerContext";
 const Sidebar = () => {
-  const { flag } = useContext(HamburgerContext);
-  if (!flag) return;
   return (
     <aside className="hidden md:block w-64 h-screen overflow-y-auto">
       {/* 2. The main navigation landmark */}
