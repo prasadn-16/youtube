@@ -1,12 +1,38 @@
 import "./App.css";
 import Head from "./components/Head";
 import Body from "./components/Body";
-
+import { Provider } from "react-redux";
+import store from "./stores/store";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import MainContainer from "./components/MainContainer";
+import WatchPage from "./components/WatchPage";
+const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <>
+        <Head />
+        <Body />
+      </>
+    ),
+    children: [
+      {
+        path: "/",
+        element: <MainContainer />,
+      },
+      {
+        path: "/watch",
+        element: <WatchPage />,
+      },
+    ],
+  },
+]);
 function App() {
   return (
     <>
-      <Head />
-      <Body />
+      <Provider store={store}>
+        <RouterProvider router={appRouter} />
+      </Provider>
     </>
   );
 }

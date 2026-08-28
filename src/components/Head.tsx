@@ -1,12 +1,18 @@
+import { useDispatch } from "react-redux";
 import Hamburger from "./Hamburger";
 import YoutubeSvg from "./YoutubeSvg";
+import { toggleBar } from "../stores/appSlice";
+import { Link } from "react-router-dom";
 
 const Head = () => {
+  const dispatch = useDispatch();
+  const toggleBarHandler = () => dispatch(toggleBar());
   return (
     <header className="flex justify-between items-center px-2 sm:px-4 py-2 bg-white gap-2 sm:gap-4">
       {/* LEFT: Added flex-shrink-0 so the logo doesn't get crushed */}
       <div className="flex items-center shrink-0 gap-2 sm:gap-4">
         <button
+          onClick={toggleBarHandler}
           id="button"
           className="p-1 sm:p-2 rounded-full hover:bg-gray-100 transition-colors"
         >
@@ -14,7 +20,9 @@ const Head = () => {
         </button>
         {/* Optional: Hide the YoutubeSvg on extra-small screens using hidden sm:block if it's too wide */}
         <div className="cursor-pointer">
-          <YoutubeSvg />
+          <Link to="/">
+            <YoutubeSvg />
+          </Link>
         </div>
       </div>
 

@@ -1,19 +1,24 @@
+import { useSelector } from "react-redux";
+import { type RootState } from "../stores/store";
+import { Link } from "react-router-dom";
 const Sidebar = () => {
+  const flag = useSelector((store: RootState) => store.app.isSideBarOpen);
+  if (!flag) return null;
   return (
-    <aside className="hidden md:block w-64 h-screen overflow-y-auto">
+    <aside className="hidden md:block w-48 lg:w-64 shrink-0 h-screen overflow-y-auto">
       {/* 2. The main navigation landmark */}
       <nav aria-label="Main Navigation">
         {/* Section 1: Core Navigation */}
         <ul className="py-3">
           <li>
-            <a
-              href="/"
+            <Link
+              to="/"
               className="flex items-center p-3 hover:bg-gray-100 rounded-lg mx-2"
               aria-current="page"
             >
               {/* Home SVG here */}
               <span className="ml-4 font-medium">Home</span>
-            </a>
+            </Link>
           </li>
           <li>
             <a
